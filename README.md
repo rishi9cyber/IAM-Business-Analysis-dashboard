@@ -1,56 +1,52 @@
-# IAM Business Analysis Dashboard
+# IAM Analytics | Access Governance Dashboard
 
-## Overview
-This project demonstrates the creation of a **dashboard** for analyzing **Identity and Access Management (IAM)** metrics, such as user access requests, role assignments, and compliance reports. It uses **Python** and **Dash/Plotly** for data visualization.
+A Python and Dash portfolio prototype for visualizing identity and access management data.
 
-## Key Features
-- **User Access Tracking**: Monitor user access requests and permissions.
-- **Role Assignment Analysis**: Visualize role assignments and their impact.
-- **Compliance Reporting**: Generate compliance reports for auditing purposes.
+## Project structure
 
-## Use Cases
-- Enterprise environments requiring IAM metrics visualization.
-- Organizations looking to improve access management and compliance.
-- Compliance with security standards like GDPR and HIPAA.
+| File | Purpose |
+|---|---|
+| `dashboard.py` | Dashboard prototype |
+| `Iam-data.csv` | Example input dataset |
 
-## Technologies Used
-- **Python**: For data processing and analysis.
-- **Dash/Plotly**: For building interactive dashboards.
-- **CSV Files**: For storing sample IAM data.
+## Architecture
 
-## How It Works
-1. The dashboard reads IAM data from a CSV file.
-2. It visualizes user access requests, role assignments, and compliance metrics.
-3. Users can interact with the dashboard to explore the data.
+```mermaid
+flowchart LR
+ C[Example CSV] --> P[Pandas]
+ P --> V[Plotly charts]
+ V --> D[Dash interface]
+```
 
-## Code Examples
+## Local setup
 
-### Python Code (Dash/Plotly Dashboard)
-```python
-import dash
-from dash import dcc, html
-import plotly.express as px
-import pandas as pd
+```bash
+git clone https://github.com/rishi9cyber/IAM-Business-Analysis-dashboard.git
+cd IAM-Business-Analysis-dashboard
+python -m venv .venv
+```
 
-# Load sample IAM data
-data = pd.read_csv('iam-data.csv')
+Activate the virtual environment, then install the prototype dependencies:
 
-# Initialize Dash app
-app = dash.Dash(__name__)
+```bash
+python -m pip install "dash<3" pandas plotly
+```
 
-# Define layout
-app.layout = html.Div([
-    html.H1("IAM Business Analysis Dashboard"),
-    dcc.Graph(
-        id='access-requests-chart',
-        figure=px.bar(data, x='User', y='AccessRequests', title="Access Requests by User")
-    ),
-    dcc.Graph(
-        id='role-assignments-chart',
-        figure=px.pie(data, names='Role', title="Role Assignments")
-    )
-])
+Review the CSV path in the script and ensure its capitalization matches `Iam-data.csv`, especially on case-sensitive systems. Run `python dashboard.py` locally and open the address printed in the terminal. These setup steps have not been runtime-tested.
 
-# Run the app
-if __name__ == '__main__':
-    app.run_server(debug=True)
+## Governance analytics roadmap
+
+- Distinct identity and role counts
+- Entitlement overlap and role consolidation candidates
+- Organizational hierarchy drill-down
+- Access review exceptions and risk-based reporting
+
+These are proposed enhancements, not existing dashboard features.
+
+## Data protection
+
+Use synthetic or explicitly authorized, anonymized data. Do not publish employee records, production entitlements or internal system identifiers.
+
+## Scope
+
+Educational prototype; not a compliance certification or production reporting system.
